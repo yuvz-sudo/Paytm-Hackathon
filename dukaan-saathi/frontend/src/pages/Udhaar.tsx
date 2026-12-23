@@ -132,7 +132,7 @@ export default function Udhaar({ go }: { go: (t: string) => void }) {
                 <select className="input text-sm" value={f.kind} onChange={(e) => { setF({ ...f, kind: e.target.value as Kind }); setChoices([]); setCanCreate(false); }} aria-label="Type"><option value="credit">Gave udhaar</option><option value="payment">Received payment</option></select>
                 <input className="input text-sm flex-1 min-w-[160px]" placeholder="Customer name" value={f.customer} onChange={(e) => { setF({ ...f, customer: e.target.value }); setChoices([]); setCanCreate(false); }} required maxLength={80} aria-label={t("Customer")} />
                 <input className="input text-sm w-32" type="number" min="1" max="10000000" step="any" placeholder="Amount ₹" value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} required aria-label="Amount" />
-                <button className="btn btn-primary" disabled={busy}>{t("Save")}</button>
+                <button type="submit" className="btn btn-primary" disabled={busy}>{t("Save")}</button>
               </form>
               {choices.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-3">{choices.map((c) => (
