@@ -70,7 +70,7 @@ export default function MyShop({ profile, refreshProfile }: { profile: any; refr
           {it.track_stock && <input className={f} type="number" min="0" step="any" placeholder="In stock now" value={it.stock_qty} onChange={(e) => setIt({ ...it, stock_qty: e.target.value })} aria-label="Current stock" />}
           {it.track_stock && <input className={f} type="number" min="0.01" step="any" placeholder="Order pack size" value={it.pack_qty} onChange={(e) => setIt({ ...it, pack_qty: e.target.value })} aria-label="Pack size" />}
           <input className={`${f} col-span-2`} placeholder="Other names (comma separated), e.g. atta, आटा" value={it.aliases} onChange={(e) => setIt({ ...it, aliases: e.target.value })} aria-label="Aliases" />
-          <button className="btn btn-primary" disabled={busy}>Add item</button>
+          <button className="btn btn-primary" type="submit" disabled={busy}>Add item</button>
         </form>
       </section>
 
@@ -82,7 +82,7 @@ export default function MyShop({ profile, refreshProfile }: { profile: any; refr
           <input className={`${f} flex-1 min-w-[160px]`} placeholder="Supplier name" value={sp.name} onChange={(e) => setSp({ ...sp, name: e.target.value })} required minLength={2} maxLength={100} aria-label="Supplier name" />
           <input className={`${f} w-44`} inputMode="numeric" placeholder="Mobile number" value={sp.phone} onChange={(e) => setSp({ ...sp, phone: e.target.value })} required aria-label="Supplier phone" />
           <input className={`${f} w-28`} type="number" min="0" max="30" placeholder="Days" value={sp.lead_time_days} onChange={(e) => setSp({ ...sp, lead_time_days: e.target.value })} aria-label="Delivery days" />
-          <button className="btn btn-primary" disabled={busy}>Add supplier</button>
+          <button className="btn btn-primary" type="submit" disabled={busy}>Add supplier</button>
         </form>
       </section>
     </div>
