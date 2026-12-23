@@ -69,7 +69,7 @@ function CheckPayment() {
         <label className="text-xs font-semibold text-muted">Within
           <select className="input mt-1 block text-sm text-ink" value={minutes} onChange={(e) => setMinutes(Number(e.target.value))}>{[5, 10, 30].map((v) => <option key={v} value={v}>{v} min</option>)}</select>
         </label>
-        <button className="btn btn-primary !min-h-[44px]" disabled={busy}><Icon name="shield" size={17} />{busy ? "Checking…" : "Check"}</button>
+        <button type="submit" className="btn btn-primary !min-h-[44px]" disabled={busy}><Icon name="shield" size={17} />{busy ? "Checking…" : "Check"}</button>
       </form>
       {err && <p className="text-sm text-amber-700 mt-3" role="alert">{err}</p>}
       {res && (
