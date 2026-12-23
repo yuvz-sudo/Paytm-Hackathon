@@ -79,7 +79,7 @@ export default function Login({ onDone }: { onDone: () => void }) {
               {devOtp && <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-sm"><b>Prototype mode:</b> no SMS is sent. Your code is <b className="tracking-widest text-base">{devOtp}</b></div>}
               <input className="input w-full !rounded-2xl !py-4 text-center text-2xl font-bold tracking-[0.5em] tabular-nums" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={6} value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} aria-label="One-time code" />
               {err && <p className="text-sm text-red-600" role="alert">{err}</p>}
-              <button className="btn btn-primary w-full !min-h-12 text-[15px]" disabled={busy || otp.length !== 6}>{busy ? "Checking…" : "Verify & continue"}</button>
+              <button type="submit" className="btn btn-primary w-full !min-h-12 text-[15px]" disabled={busy || otp.length !== 6}>{busy ? "Checking…" : "Verify & continue"}</button>
               <button type="button" className="w-full text-sm text-muted disabled:opacity-60" disabled={cool > 0 || busy} onClick={() => sendOtp()}>{cool > 0 ? `Resend code in ${cool}s` : "Resend code"}</button>
             </form>
           )}
