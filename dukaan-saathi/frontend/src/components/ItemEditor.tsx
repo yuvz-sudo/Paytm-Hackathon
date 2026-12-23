@@ -59,7 +59,7 @@ export function ItemForm({ item, suppliers, onDone, onCancel }: { item?: any; su
           <option value="">No supplier</option>{suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
         <input className="input text-sm w-28" type="number" min="1" step="any" placeholder="Order pack" title="Supplier sells in packs of" value={f.pack_qty} onChange={(e) => set("pack_qty", e.target.value)} aria-label="Order pack size" />
-        <button className="btn btn-primary !py-1.5" disabled={busy}>{busy ? "Saving…" : item ? "Save" : "+ Add item"}</button>
+        <button type="submit" className="btn btn-primary !py-1.5" disabled={busy}>{busy ? "Saving…" : item ? "Save" : "+ Add item"}</button>
         {onCancel && <button type="button" className="btn btn-ghost !py-1.5" onClick={onCancel}>Cancel</button>}
       </div>
       {err && <p className="text-xs text-red-600">{err}</p>}
