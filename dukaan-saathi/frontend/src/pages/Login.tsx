@@ -70,7 +70,7 @@ export default function Login({ onDone }: { onDone: () => void }) {
                 </div>
               </label>
               {err && <p className="text-sm text-red-600" role="alert">{err}</p>}
-              <button className="btn btn-primary w-full !min-h-12 text-[15px]" disabled={busy || phone.replace(/\D/g, "").length < 10}>{busy ? "Sending…" : "Send OTP"}</button>
+              <button type="submit" className="btn btn-primary w-full !min-h-12 text-[15px]" disabled={busy || phone.replace(/\D/g, "").length < 10}>{busy ? "Sending…" : "Send OTP"}</button>
               <p className="text-[11px] text-muted text-center">New here? We’ll set up your account in under a minute.</p>
             </form>
           ) : (
