@@ -112,7 +112,7 @@ export default function Stock({ go }: { go: (t: string) => void }) {
                 <input className="input text-sm flex-1 min-w-[160px]" placeholder="Item (e.g. atta, chini, दूध)" value={item} onChange={(e) => setItem(e.target.value)} required maxLength={80} aria-label={t("Item")} />
                 <input className="input text-sm w-28" type="number" min="0" step="any" placeholder="Qty" value={qty} onChange={(e) => setQty(e.target.value)} required aria-label="Quantity" />
                 <select className="input text-sm" value={mode} onChange={(e) => setMode(e.target.value as any)} aria-label="Mode"><option value="set">I counted this much</option><option value="add">New stock arrived</option></select>
-                <button className="btn btn-primary" disabled={busy}>{t("Save")}</button>
+                <button className="btn btn-primary" type="submit" disabled={busy}>{t("Save")}</button>
               </form>
             </Card>
             {addCard}
