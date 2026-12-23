@@ -179,7 +179,7 @@ export default function Chat({ lang, merchantId, initial = "" }: { lang: string;
         )}
         <input className="input flex-1 min-w-0 !rounded-full !px-5 text-[15px]" placeholder={listening ? t("Listening…") : t("Ask about sales, stock, udhaar…")}
           value={input} maxLength={1000} onChange={(e) => setInput(e.target.value)} aria-label="Message" />
-        <button className="btn btn-primary h-11 !px-4 sm:!px-5" disabled={busy || !input.trim()} aria-label={t("Send")}><Icon name="send" size={17} /><span className="hidden sm:inline">{t("Send")}</span></button>
+        <button type="submit" className="btn btn-primary h-11 !px-4 sm:!px-5" disabled={busy || !input.trim()} aria-label={t("Send")}><Icon name="send" size={17} /><span className="hidden sm:inline">{t("Send")}</span></button>
       </form>
     </div>
   );
