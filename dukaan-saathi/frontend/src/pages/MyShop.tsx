@@ -82,7 +82,7 @@ export default function MyShop({ profile, refreshProfile }: { profile: any; refr
           <input className={`${f} flex-1 min-w-[160px]`} placeholder="Supplier name" value={sp.name} onChange={(e) => setSp({ ...sp, name: e.target.value })} required minLength={2} maxLength={100} aria-label="Supplier name" />
           <input className={`${f} w-44`} inputMode="numeric" placeholder="Mobile number" value={sp.phone} onChange={(e) => setSp({ ...sp, phone: e.target.value })} required aria-label="Supplier phone" />
           <input className={`${f} w-28`} type="number" min="0" max="30" placeholder="Days" value={sp.lead_time_days} onChange={(e) => setSp({ ...sp, lead_time_days: e.target.value })} aria-label="Delivery days" />
-          <button className="btn btn-primary" disabled={busy}>Add supplier</button>
+          <button className="btn btn-primary" type="submit" disabled={busy}>Add supplier</button>
         </form>
       </section>
     </div>
