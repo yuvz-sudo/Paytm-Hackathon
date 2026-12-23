@@ -35,7 +35,7 @@ function RowEntry({ c, kind, onDone, onCancel }: { c: any; kind: Kind; onDone: (
       <input autoFocus className="input text-sm w-32" type="number" min="1" max="10000000" step="any" placeholder="Amount ₹" value={amount} onChange={(e) => setAmount(e.target.value)} aria-label="Amount" />
       {kind === "credit" && <input className="input text-sm flex-1 min-w-[140px]" placeholder="What for? (optional)" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} aria-label="Note" />}
       {kind === "payment" && <button type="button" className="text-xs underline text-muted" onClick={() => setAmount(String(c.outstanding))}>Full {inr(c.outstanding)}</button>}
-      <button className="btn btn-primary !py-1.5" disabled={busy}>{busy ? "…" : "Save"}</button>
+      <button type="submit" className="btn btn-primary !py-1.5" disabled={busy}>{busy ? "…" : "Save"}</button>
       <button type="button" className="btn btn-ghost !py-1.5" onClick={onCancel}>Cancel</button>
       {err && <span className="text-xs text-red-600 w-full">{err}</span>}
     </form>);
