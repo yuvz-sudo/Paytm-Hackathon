@@ -42,7 +42,7 @@ function Row({ c, onChanged }: { c: any; onChanged: (msg: string) => void }) {
         <input className="input text-sm flex-1 min-w-[140px]" value={f.name} maxLength={80} required onChange={(e) => setF({ ...f, name: e.target.value })} aria-label="Name" />
         <input className="input text-sm w-44" value={f.phone} maxLength={20} inputMode="tel" placeholder="Mobile number" onChange={(e) => setF({ ...f, phone: e.target.value })} aria-label="Mobile number" />
         <label className="text-xs flex items-center gap-1.5"><input type="checkbox" checked={f.do_not_contact} onChange={(e) => setF({ ...f, do_not_contact: e.target.checked })} /> Do not contact</label>
-        <button className="btn btn-primary !py-1.5" disabled={busy}>Save</button>
+        <button type="submit" className="btn btn-primary !py-1.5" disabled={busy}>Save</button>
         <button type="button" className="btn btn-ghost !py-1.5" onClick={() => { setEdit(false); setErr(""); }}>Cancel</button>
       </form>
       {err && <p className="text-xs text-red-600 mt-1">{err}</p>}
