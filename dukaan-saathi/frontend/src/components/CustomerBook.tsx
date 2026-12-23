@@ -93,7 +93,7 @@ export default function CustomerBook() {
       <form onSubmit={add} className="flex flex-wrap gap-2">
         <input className="input text-sm flex-1 min-w-[160px]" placeholder="Customer name" value={f.name} maxLength={80} required onChange={(e) => setF({ ...f, name: e.target.value })} aria-label="Customer name" />
         <input className="input text-sm w-48" placeholder="Mobile number (optional)" inputMode="tel" value={f.phone} maxLength={20} onChange={(e) => setF({ ...f, phone: e.target.value })} aria-label="Mobile number" />
-        <button className="btn btn-primary" disabled={busy}>{busy ? "Adding…" : "+ Add customer"}</button>
+        <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Adding…" : "+ Add customer"}</button>
       </form>
       {msg && <p className={`text-sm mt-2 ${msg.ok ? "text-emerald-700" : "text-red-600"}`} role="status">{msg.t}</p>}
       <div className="mt-4 flex items-center gap-2">
