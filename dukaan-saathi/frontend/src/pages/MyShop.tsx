@@ -70,7 +70,7 @@ export default function MyShop({ profile, refreshProfile }: { profile: any; refr
           {it.track_stock && <input className={f} type="number" min="0" step="any" placeholder="In stock now" value={it.stock_qty} onChange={(e) => setIt({ ...it, stock_qty: e.target.value })} aria-label="Current stock" />}
           {it.track_stock && <input className={f} type="number" min="0.01" step="any" placeholder="Order pack size" value={it.pack_qty} onChange={(e) => setIt({ ...it, pack_qty: e.target.value })} aria-label="Pack size" />}
           <input className={`${f} col-span-2`} placeholder="Other names (comma separated), e.g. atta, आटा" value={it.aliases} onChange={(e) => setIt({ ...it, aliases: e.target.value })} aria-label="Aliases" />
-          <button className="btn btn-primary" disabled={busy}>Add item</button>
+          <button className="btn btn-primary" type="submit" disabled={busy}>Add item</button>
         </form>
       </section>
 
